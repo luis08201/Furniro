@@ -1,0 +1,37 @@
+node_modules/
+vendor/package/
+vendor/*.tgz
+vendor/attributes.js
+/*.png
+/*.jpg
+
+# Resultados y cachés locales
+/qa/
+coverage/
+playwright-report/
+test-results/
+.cache/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credenciales y configuración privada
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+.auth/
+playwright/.auth/

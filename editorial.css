@@ -1,0 +1,85 @@
+@font-face {font-family:P; font-weight:300; src:url(assets/editorial-light.woff2)}
+.ed-root {color:#000; line-height:1.5; --ed-gold:#b88e2f; --ed-grey:#9f9f9f}
+.ed-root :is(h1,h2,h3) {margin:0; font-weight:500; line-height:1.5; color:inherit}
+.ed-root h3 {font-size:24px}
+.ed-root button {font-weight:400; color:inherit}
+.ed-root button:hover,.ed-root [aria-pressed=true] {color:var(--ed-gold)}
+.ed-root img {width:auto; max-width:100%}
+.ed-banner {height:316px; background:url(assets/editorial-banner.png) center/cover; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:300}
+.ed-banner img {width:50px; margin-top:4px}
+.ed-banner h1 {font-size:48px; margin-top:-4px}
+.ed-banner div {display:flex; align-items:center; gap:10px}
+.ed-banner i {width:9px; height:9px; border:solid black; border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:4px}
+.ed-contact {padding:98px 0 63px; width:min(90%,1058px); margin:auto}
+.ed-contact h2 {text-align:center; font-size:36px; font-weight:600}
+.ed-contact>p {max-width:644px; margin:7px auto 0; color:var(--ed-grey); text-align:center}
+.ed-columns {display:grid; grid-template-columns:40% 50%; gap:7%; margin-top:133px}
+.ed-details {padding:12px 0 0 4px}
+.ed-details>div {display:grid; grid-template-columns:23px minmax(0,212px); gap:30px; margin-bottom:42px}
+.ed-details img {margin-top:6px}
+.ed-contact form {width:100%; padding:0; margin:0; display:block}
+.ed-contact label {font-weight:500; margin:0 0 36px}
+.ed-root :is(input,textarea) {border:1px solid var(--ed-grey); border-radius:10px; width:100%; padding:0 29px; height:75px; margin:22px 0 0; color:#000; font-weight:400; font-size:16px}
+.ed-root :is(input,textarea)::placeholder {color:var(--ed-grey)}
+.ed-contact textarea {height:120px; resize:vertical; padding-top:24px}
+.ed-contact button {background:var(--ed-gold); color:white; width:min(100%,237px); height:55px; border-radius:5px; margin-top:13px}
+.ed-contact button:hover {background:#86641c; color:white}
+.ed-contact output {display:block}
+.ed-benefits {background:#faf3ea; min-height:270px; padding:36px max(3.68%, (100% - 1334px)/2); display:flex; align-items:center; justify-content:space-between; gap:16px; color:#898989; font-size:20px; font-weight:500}
+.ed-benefits>div {display:flex; align-items:center; gap:10px}
+.ed-benefits h3 {font-size:25px; font-weight:600; color:#242424; margin-bottom:2px}
+.ed-blog {width:min(86.11%,1240px); margin:0 auto; padding:106px 0 58px; display:grid; grid-template-columns:65.89% 25.08%; column-gap:8.06%; align-items:start}
+.ed-feed {min-width:0; scroll-margin-top:28px}
+.ed-post + .ed-post {margin-top:54px}
+.ed-post>img {width:100%; aspect-ratio:817/500; border-radius:10px}
+.ed-meta,.ed-meta span {display:flex; gap:35px; align-items:center; flex-wrap:wrap; color:var(--ed-grey)}
+.ed-meta {margin:17px 0 15px}
+.ed-meta span {gap:7px}
+.ed-post h2 {font-size:30px}
+.ed-post p {margin:12px 0 0; font-size:15px; line-height:1.5; color:var(--ed-grey); text-align:justify}
+.ed-post button {margin-top:30px; line-height:24px}
+.ed-post button:after {content:''; display:block; width:77px; margin:12px auto 0; border-bottom:1px solid}
+.ed-side input {height:58px; margin:0; padding:0 50px 0 16px; background:url(assets/search.svg) right 10px center/24px no-repeat}
+.ed-side h3 {margin:43px 0 33px 36px}
+.ed-side button {display:flex; width:calc(100% - 60px); align-items:center; text-align:left; margin:0 0 41px 36px; justify-content:space-between; color:var(--ed-grey)}
+.ed-side h3:last-of-type {margin-top:118px; margin-bottom:26px}
+.ed-side [data-recent] {font-size:14px; color:#000; gap:12px; margin-bottom:39px; justify-content:start}
+.ed-side img {flex:none; width:80px; border-radius:10px}
+.ed-side small {display:block; color:var(--ed-grey); font-size:12px; margin-top:5px}
+.ed-pages {grid-column:1/-1; display:flex; justify-content:center; gap:38px; margin:56px -1% 0 0}
+.ed-pages:empty {display:none}
+.ed-pages button {width:60px; height:60px; border-radius:10px; background:#f9f1e7; font-size:20px}
+.ed-pages button:last-child:not([aria-current]) {width:98px; font-weight:300}
+.ed-pages [aria-current],.ed-pages button:hover {background:var(--ed-gold); color:white}
+@media(max-width:1320px){
+  .ed-benefits {display:grid; grid-template-columns:repeat(2,1fr); padding-inline:8%}
+  .ed-side button {margin-left:0; width:100%}
+  .ed-side h3 {margin-left:0}
+}
+@media(max-width:980px){
+  .ed-blog {width:92%; grid-template-columns:62% 34%; column-gap:4%; padding-top:60px}
+  .ed-columns {grid-template-columns:42% 54%; gap:4%; margin-top:64px}
+  .ed-benefits {padding-inline:4%; font-size:16px}
+  .ed-benefits h3 {font-size:20px}
+  .ed-meta {gap:12px; font-size:14px}
+}
+@media(max-width:760px){
+  .ed-banner {height:224px}
+  .ed-banner h1 {font-size:38px}
+  .ed-columns,.ed-blog,.ed-benefits {grid-template-columns:100%; gap:32px}
+  .ed-contact,.ed-blog {width:89%; padding-block:45px}
+  .ed-contact h2 {font-size:28px}
+  .ed-columns {margin-top:28px}
+  .ed-details>div {margin-bottom:20px; grid-template-columns:23px 1fr; gap:16px}
+  .ed-contact input {height:56px}
+  .ed-contact label {margin-bottom:24px}
+  .ed-contact :is(input,textarea) {margin-top:10px}
+  .ed-benefits {padding-inline:7%}
+  .ed-benefits img {width:44px}
+  .ed-post h2 {font-size:24px}
+  .ed-pages {grid-row:2; gap:14px; margin:0}
+  .ed-pages button {width:46px; height:46px; font-size:16px}
+  .ed-side h3,.ed-side h3:last-of-type {margin:24px 0 12px}
+  .ed-side button {min-height:44px; margin-bottom:0}
+  .ed-side [data-recent] {margin-bottom:16px}
+}

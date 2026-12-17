@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');
+(async()=>{const browser=await chromium.launch({ignoreDefaultArgs:['--hide-scrollbars']});try{const p=await browser.newPage();let count=0;for(const route of ['home','shop','product/0','compare','cart','checkout','contact','blog']){
+await p.goto('http://127.0.0.1:8134/#'+route);await p.waitForSelector(`body[data-view="${route.split('/')[0]}"] main > :first-child`);await p.evaluate(()=>document.fonts.ready);const failed=[];
+for(const width of [320,375,414,640,737,768,820,992,1024,1041,1100,1200,1280,1281,1366,1400,1440,1536,1920]){
+await p.setViewportSize({width,height:800});const result=await p.evaluate(()=>{const root=document.documentElement,delta=root.scrollWidth-root.clientWidth;if(delta)return [delta,...[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>root.clientWidth+.5).slice(0,3).map(e=>e.className||e.tagName)]});count++;if(result)failed.push([width,...result])}
+if(failed.length){process.exitCode=1;console.log(route,failed.length,failed.slice(0,2),failed.at(-1))}}console.log(count,'checks')}finally{await browser.close()}})();

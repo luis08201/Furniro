@@ -1,0 +1,8 @@
+@media(min-width: 85rem){
+  body:is([data-view=contact],[data-view=blog],[data-view=shop],[data-view=compare],[data-view=product]) header{height:6.25rem;min-height:6.25rem}
+  body[data-view=contact] main{padding-bottom:1.875rem}
+  body[data-view=blog] main{padding-bottom:1.5rem}
+  body:is([data-view=cart],[data-view=checkout],[data-view=compare],[data-view=product]) .page_wrapper{padding-bottom:3.125rem}
+  body:is([data-view=shop],[data-view=compare]) .page_wrapper footer{margin-top:-.125rem}
+  body[data-view=product] .page_wrapper footer{margin-top:-.25rem}
+}
