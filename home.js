@@ -42,18 +42,45 @@
       window.prompt("Copy link", url);
     }
   });
+  const slides = [
+    ["bedroom", "Bed Room", "Inner Peace"],
+    ["desk", "Study", "Quiet Focus"],
+    ["range0", "Dining", "Gather Together"],
+    ["range1", "Living", "Slow Living"],
+  ];
   window.roomSlide = (n = 0) => {
-    const rooms = [
-      ["bed", "Bed Room", "Inner Peace"],
-      ["desk", "Study", "Quiet Focus"],
-      ["range0", "Dining", "Gather Together"],
-    ];
-    const [image, label, title] = rooms[n % 3];
+    const [image, label, title] = slides[n];
+    const preview = (offset) => photo(slides[(n + offset) % slides.length][0]);
+    const dots = slides
+      .map(
+        ([, room], i) =>
+          `<button type="button" data-room="${i}" aria-current="${i === n}" aria-label="${i + 1}: ${room}"></button>`,
+      )
+      .join("");
     return `<div class="room-intro"><h2>50+ Beautiful rooms inspiration</h2><p>Our designer already made a lot of beautiful prototipe of rooms that inspire you</p><a class="btn" href="#shop">Explore More</a></div>
-      <div class="room-focus">${photo(image, label)}<a href="#shop" aria-live="polite">0${(n % 3) + 1}<i></i>${label}<strong>${title}</strong></a></div>
-      <div class="room-preview">${photo(rooms[(n + 1) % 3][0])}<span aria-hidden="true">${[0, 1, 2, 3].map((i) => `<i class="${i === n % 3 ? "active" : ""}"></i>`).join("")}</span></div>
-      ${photo(n % 3 === 0 ? "edge" : rooms[(n + 2) % 3][0])}<button data-next aria-label="Next room"></button>`;
+      <div class="room-focus">${photo(image, label)}<a href="#shop" aria-live="polite">0${n + 1}<i></i>${label}<strong>${title}</strong></a></div>
+      <div class="room-preview">${preview(1)}</div>
+      ${preview(2)}<div class="room-dots" role="group" aria-label="Choose room">${dots}</div>
+      <button data-next aria-label="Next room"></button>`;
   };
+  document.addEventListener("click", (event) => {
+    const control = event.target.closest(
+      ".home-slider [data-room], .home-slider [data-next]",
+    );
+    if (!control) return;
+    const track = control.closest(".container-large");
+    const current = Number(
+      track.querySelector("[aria-current=true]").dataset.room,
+    );
+    const next = control.hasAttribute("data-next");
+    const index = next
+      ? (current + 1) % slides.length
+      : Number(control.dataset.room);
+    track.innerHTML = window.roomSlide(index);
+    track
+      .querySelector(next ? "[data-next]" : "[aria-current=true]")
+      .focus({ preventScroll: true });
+  });
   window.homeView =
     () => `<section class="hero home-hero"><div class="container-large"><div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.</p><a class="btn" href="#shop">BUY NOW</a></div></div></section>
     <section class="home-range"><h2>Browse The Range</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="ranges">${["Dining", "Living", "Bedroom"].map((name, i) => `<a href="#shop/${i}">${photo("range" + i, name)}${name}</a>`).join("")}</div></section>
@@ -61,22 +88,3 @@
     <section class="slider home-slider"><div class="container-large">${window.roomSlide(0)}</div></section>
     <section class="home-ideas"><p>Share your setup with</p><h2>#FuniroFurniture</h2><div>${ideas.map(([x, y, w], i) => `<img src="assets/home-idea${i}.webp" alt="" style="left:${(x + 196) / 17.99}%;top:${y / 7.21}%;width:${w / 17.99}%">`).join("")}</div></section>`;
 })();
-
-// Support the original router when loaded without the new view hooks.
-function syncHomeView() {
-  const main = document.querySelector("main");
-  if (main.querySelector(".hero:not(.home-hero)"))
-    main.innerHTML = window.homeView();
-}
-window.addEventListener("DOMContentLoaded", () => {
-  syncHomeView();
-  window.addEventListener("hashchange", syncHomeView);
-});
-window.addEventListener("click", (event) => {
-  if (!event.target.closest("[data-next]")) return;
-  const track = document.querySelector(".home-slider .container-large");
-  if (track && !track.querySelector(".room-focus")) {
-    track.innerHTML = window.roomSlide(typeof slide === "number" ? slide : 0);
-    track.querySelector("[data-next]").focus();
-  }
-});

@@ -189,9 +189,9 @@ document.onclick = (e) => {
   let d = b.dataset;
   if ("close" in d) drawer.close();
   if ("cart" in d) showCart();
-  if ("next" in d) {
+  if ("next" in d && !$(".home-slider")) {
     slide = (slide + 1) % 3;
-    $(".slider div").innerHTML = $(".home-slider") ? window.roomSlide(slide) : slider();
+    $(".slider div").innerHTML = slider();
     $("[data-next]").focus();
   }
   if ("like" in d) {
