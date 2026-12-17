@@ -10,6 +10,13 @@ const { chromium } = require("playwright"),
       process.exitCode = 1;
     });
     await p.goto(process.argv[2] || "http://127.0.0.1:8134/");
+    await p.click('[data-cart]');
+    const close = p.locator('dialog [data-close]');
+    await close.hover();
+    assert.equal(await close.getAttribute('data-ink'), null);
+    await close.click();
+    await p.waitForSelector('dialog', {state:'hidden'});
+    console.log('Cart close: no radial hover, closes OK');
     const excluded = p.locator('header aside a, header aside button, footer form button');
     assert.equal(await excluded.count(), 5);
     const affected = [];

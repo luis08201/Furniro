@@ -37,7 +37,7 @@
 [data-ink="on"][data-recent] small {
   color: #191816 !important;
 }
-[data-ink="on"]:is([data-purchase-remove], [data-close], .room-focus a) {
+[data-ink="on"]:is([data-purchase-remove], .room-focus a) {
   --ink-color: #b88e2f;
 }
 @media (prefers-reduced-motion: reduce) {
