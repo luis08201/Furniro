@@ -10,6 +10,15 @@ const { chromium } = require("playwright"),
       process.exitCode = 1;
     });
     await p.goto(process.argv[2] || "http://127.0.0.1:8134/");
+    const excluded = p.locator('header aside a, header aside button, footer form button');
+    assert.equal(await excluded.count(), 5);
+    const affected = [];
+    for (const control of await excluded.all()) {
+      await control.hover();
+      if (await control.getAttribute('data-ink')) affected.push(await control.evaluate(el => el.querySelector('img')?.alt || el.textContent));
+    }
+    assert.deepEqual(affected, []);
+    console.log('Header and Subscribe: no radial hover');
     for (const [route, selector] of [
       ["home", ".hero .btn"],
       ["shop", "[data-filter]"],
