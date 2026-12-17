@@ -11,6 +11,12 @@ const { chromium } = require("playwright"),
     });
     await p.goto(process.argv[2] || "http://127.0.0.1:8134/");
     await p.click('[data-cart]');
+    const shop = p.locator('dialog .pur-empty a');
+    await shop.hover();
+    assert.equal(await shop.getAttribute('data-ink'), null);
+    await p.waitForTimeout(310);
+    assert.equal(await shop.evaluate(el => getComputedStyle(el).color), 'rgb(137, 101, 23)');
+    console.log('Empty cart Shop: gold, no radial fill');
     const close = p.locator('dialog [data-close]');
     await close.hover();
     assert.equal(await close.getAttribute('data-ink'), null);

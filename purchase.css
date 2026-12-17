@@ -219,6 +219,16 @@
 }
 .pur-empty a {
   text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.pur-empty a:is(:hover, :focus-visible) {
+  color: #896517;
+  text-underline-offset: 0.28em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pur-empty a {
+    transition: color 250ms ease-in-out, text-underline-offset 250ms ease-in-out;
+  }
 }
 /* Billing and order summary */
 .pur-check form {
