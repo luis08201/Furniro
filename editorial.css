@@ -5,7 +5,7 @@
 .ed-root button {font-weight:400; color:inherit}
 .ed-root button:hover,.ed-root [aria-pressed=true] {color:var(--ed-gold)}
 .ed-root img {width:auto; max-width:100%}
-.ed-banner {height:316px; background:url(assets/editorial-banner.png) center/cover; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:300}
+.ed-banner {height:316px; background:url(assets/editorial-banner.webp) center/cover; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:300}
 .ed-banner img {width:50px; margin-top:4px}
 .ed-banner h1 {font-size:48px; margin-top:-4px}
 .ed-banner div {display:flex; align-items:center; gap:10px}

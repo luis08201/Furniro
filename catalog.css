@@ -12,7 +12,7 @@
 .ct-banner {
   text-align: center;
   height: 316px;
-  background: url(assets/editorial-banner.png) center/cover;
+  background: url(assets/editorial-banner.webp) center/cover;
   padding-top: 121px;
   position: relative;
 }
@@ -308,7 +308,8 @@
   margin: 0;
 }
 .ct-main img {
-  width: 114%;
+  width: 96%;
+  object-fit: contain;
   max-width: none;
   justify-self: center;
   grid-area: 1/1;

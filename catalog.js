@@ -114,7 +114,7 @@
   const sofa = (out = false) => ({
     name: out ? "Outdoor Sofa Set" : "Asgaard Sofa",
     price: out ? "Rs. 224,000.00" : "Rs. 250,000.00",
-    src: icon(out ? "outdoor" : "as"),
+    src: `assets/gallery-${out ? 0 : 4}.webp`,
     out,
   });
   const item = (i) => ({
@@ -145,7 +145,7 @@
     <div class="ct-opts">Color<div>${["#816dfa", "#000", "#b88e2f"].map((c, j) => `<button style="background:${c}" aria-label="${["Purple", "Black", "Gold"][j]}" aria-pressed="false"></button>`).join("")}</div></div>
     <div class="ct-actions"><div><button data-step="-1">-</button><input aria-label="Quantity" type="number" required min="1" max="99" value="1"><button data-step="1">+</button></div><button data-add="${i}">Add To Cart</button><a href="#compare${p.other ? "/" + i : ""}">＋ Compare</a></div>
     <dl>${["SKU", "Category", "Tags", "Share"].map((k, j) => `<dt>${k}</dt><dd>${["SS001", p.other ? rooms[category[i]] : "Sofas", p.other ? types[i] : "Sofa, Chair, Home, Shop", ["facebook", "linkedin", "twitter"].map((s, n) => `<a target="_blank" rel="noopener noreferrer" aria-label="${s}" href="https://${["www.facebook.com/sharer/sharer.php?u=", "www.linkedin.com/sharing/share-offsite/?url=", "twitter.com/intent/tweet?url="][n]}${share}">${pic(s)}</a>`).join("")][j]}</dd>`).join("")}</dl></div></div>
-    <div class="ct-info"><div class="ct-tabs">${["Description", "Additional Information", "Reviews [5]"].map((s, j) => `<button aria-pressed="${!j}">${s}</button>`).join("")}</div><div class="ct-copy">${description}</div><div class="ct-wrap ct-pair">${pic("cloud")}${pic("cloud")}</div></div>
+    <div class="ct-info"><div class="ct-tabs">${["Description", "Additional Information", "Reviews [5]"].map((s, j) => `<button aria-pressed="${!j}">${s}</button>`).join("")}</div><div class="ct-copy">${description}</div><div class="ct-wrap ct-pair"><img src="assets/gallery-6.webp" alt="Sofa"><img src="assets/gallery-5.webp" alt="Sectional sofa"></div></div>
     <div class="ct-wrap ct-related"><h2>Related Products</h2><div class="ct-grid">${[0, 1, 2, 3].map(card).join("")}</div><a href="#shop">Show More</a></div>`;
   }
   function initProduct(root) {
@@ -155,7 +155,7 @@
     main.parentElement.onclick = () => (main.src = original);
     root
       .querySelectorAll("[data-thumb]")
-      .forEach((b) => (b.onclick = () => (main.src = b.firstChild.src)));
+      .forEach((b) => (b.onclick = () => (main.src = `assets/gallery-${b.dataset.thumb}.webp`)));
     root
       .querySelectorAll("[data-step]")
       .forEach((b) => (b.onclick = () => qty.stepUp(+b.dataset.step)));

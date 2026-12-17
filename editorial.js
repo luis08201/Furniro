@@ -1,5 +1,5 @@
 (() => {
-  const image = (name, alt = '') => `<img src="assets/editorial-${name}.png" alt="${alt}">`;
+  const image = (name, alt = '') => `<img src="assets/editorial-${name}.${[0,1,2].includes(name) ? 'webp' : 'png'}" alt="${alt}">`;
   const benefits = [
     ['quality', 'High Quality', 'crafted from top materials'],
     ['warranty', 'Warranty Protection', 'Over 2 years'],
