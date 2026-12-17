@@ -1,3 +1,32 @@
+/* Utility icons and card actions change color without a radial background. */
+header aside > :is(a, button),
+.pur-head button[data-close],
+main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
+  --action-color: #b88e2f;
+  transition: color 250ms ease-in-out;
+}
+main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
+  --action-color: #ffda81;
+}
+header aside > :is(a, button):is(:hover, :focus-visible),
+.pur-head button[data-close]:is(:hover, :focus-visible),
+main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]):is(:hover, :focus-visible) {
+  color: var(--action-color);
+}
+header aside img, .ct-card > div img {
+  transition: filter 250ms ease-in-out;
+}
+header aside > :is(a, button):is(:hover, :focus-visible) img {
+  filter: brightness(0) saturate(100%) invert(56%) sepia(70%) saturate(499%) hue-rotate(4deg) brightness(93%) contrast(91%);
+}
+.ct-card > div > :is([data-copy], [data-like], a[href^="#compare"]):is(:hover, :focus-visible) img {
+  filter: brightness(0) saturate(100%) invert(89%) sepia(42%) saturate(728%) hue-rotate(325deg) brightness(104%) contrast(101%);
+}
+@media (prefers-reduced-motion: reduce) {
+  header aside *, .pur-head button[data-close], main article > div > :is(button, a), .ct-card > div img {
+    transition-duration: 0s !important;
+  }
+}
 .link-window {
   display: inline-block;
   vertical-align: bottom;

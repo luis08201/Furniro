@@ -32,7 +32,9 @@
   }
   function handle(e) {
     const el = e.target.closest?.(selector);
-    if (!el || el.closest('header aside, footer form, .pur-head [data-close]') || e.pointerType === "touch") return;
+    if (!el || e.pointerType === "touch" || el.closest(
+      'header aside, footer form, .pur-head [data-close], [data-home-share], [data-copy], [data-like], article a[href^="#compare"]'
+    )) return;
     const move = e.type === "pointermove",
       exit = e.type === "pointerout" || e.type === "focusout";
     if (
