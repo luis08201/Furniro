@@ -1,0 +1,33 @@
+/* The fill sits behind the original contents, inside the existing border. */
+:is(.pur-totals a, .pur-order button, .pur-links a)[data-ink] {
+  background-color: transparent !important;
+}
+[data-ink] {
+  --ink-color: #191816;
+  background-image: var(--ink-mask) !important;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  transition: color 0.18s ease-out;
+}
+[data-ink="on"],
+[data-ink="on"] :is(span, small, strong) {
+  color: #fff !important;
+}
+[data-ink="on"]:not([data-thumb], .ct-main, [data-recent]) img {
+  filter: brightness(0) invert(1);
+}
+[data-ink="on"]:is([data-thumb], .ct-main, [data-recent]) {
+  --ink-color: #b88e2f55;
+}
+[data-ink="on"][data-recent] span,
+[data-ink="on"][data-recent] small {
+  color: #191816 !important;
+}
+[data-ink="on"]:is([data-purchase-remove], [data-close], .room-focus a) {
+  --ink-color: #b88e2f;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ink] {
+    transition: none;
+  }
+}
