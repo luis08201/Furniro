@@ -1,0 +1,35 @@
+/* Keep native controls and background icons; animate only paint properties. */
+.page_wrapper :is(input, textarea, select):enabled:not([hidden], .ct-actions input),
+.ct-actions > div:has(input:enabled) {
+  --field-hover: 0 0 0 2px rgb(184 142 47 / 14%);
+  --field-focus: 0 0 0 1px #896517, 0 0 0 4px rgb(184 142 47 / 20%);
+  transition: border-color 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
+}
+.page_wrapper footer input:enabled:not([hidden]) {
+  --field-hover: 0 1px 0 #b88e2f;
+  --field-focus: 0 2px 0 #896517;
+}
+.pur-method input[type=radio] { border-radius: 50%; }
+@media (hover: hover) {
+  .page_wrapper :is(input, textarea, select):enabled:not([hidden], .ct-actions input):hover,
+  .ct-actions > div:has(input:enabled):hover {
+    border-color: #b88e2f;
+    box-shadow: var(--field-hover);
+  }
+}
+.page_wrapper :is(input, textarea, select):enabled:not([hidden], .ct-actions input):focus,
+.ct-actions > div:has(input:enabled:focus) {
+  border-color: #896517;
+  box-shadow: var(--field-focus);
+}
+.page_wrapper :is(input, textarea, select):focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .page_wrapper :is(input, textarea, select):focus { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page_wrapper :is(input, textarea, select):enabled:not([hidden], .ct-actions input),
+  .ct-actions > div:has(input:enabled) { transition: none; }
+}
