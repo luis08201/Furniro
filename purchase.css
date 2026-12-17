@@ -391,6 +391,38 @@ dialog:has(.pur-drawer) {
 dialog:has(.pur-drawer)::backdrop {
   background: #0003;
 }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    /* Keep the native dialog and backdrop painted until the exit finishes. */
+    dialog:has(.pur-drawer),
+    dialog:has(.pur-drawer)::backdrop {
+      opacity: 0;
+      transition: opacity 280ms ease-in-out, transform 280ms ease-in,
+        display 280ms allow-discrete, overlay 280ms allow-discrete;
+    }
+    dialog:has(.pur-drawer) {
+      transform: translateX(100%);
+    }
+    dialog[open]:has(.pur-drawer),
+    dialog[open]:has(.pur-drawer)::backdrop {
+      opacity: 1;
+      transition-duration: 380ms;
+      transition-timing-function: cubic-bezier(.22, .75, .25, 1);
+    }
+    dialog[open]:has(.pur-drawer) {
+      transform: none;
+    }
+    @starting-style {
+      dialog[open]:has(.pur-drawer) {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      dialog[open]:has(.pur-drawer)::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
 .pur-drawer {
   height: 100%;
   display: grid;
