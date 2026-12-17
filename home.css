@@ -278,14 +278,10 @@ footer small {
 .home-products article div [data-like]:after {
   content: " Like";
 }
-.home-products article:is(:hover, :focus-within) div,
-.home-products
-  .grid:not(:has(article:hover, article:focus-within))
-  article:nth-child(2)
-  div {
+.home-products article:is(:hover, :has(:focus-visible)) > div {
   opacity: 1;
 }
-.home-products article:is(:hover, :focus-within) div > * {
+.home-products article:is(:hover, :has(:focus-visible)) > div > * {
   pointer-events: auto;
 }
 .home-slider {

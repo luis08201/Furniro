@@ -206,10 +206,10 @@
   pointer-events: none;
 }
 .ct-card:hover > div,
-.ct-card:focus-within > div {
+.ct-card:has(:focus-visible) > div {
   opacity: 1;
 }
-.ct-card:is(:hover, :focus-within) > div > * {
+.ct-card:is(:hover, :has(:focus-visible)) > div > * {
   pointer-events: auto;
 }
 .ct-card > div > :is(button, a) {
@@ -627,13 +627,11 @@
 .ct-table > div:last-child button:last-child {
   margin-left: 5%;
 }
-.ct-shop-view .ct-card > div {
-  transition: opacity 0.15s;
-}
-.ct-grid:not(:has(:hover, :focus-within))
-  > .ct-card:nth-child(2):is(.ct-shop-view *)
-  > div {
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .home-products article > div,
+  .ct-card > div {
+    transition: opacity 300ms cubic-bezier(.4, 0, .2, 1);
+  }
 }
 @media (max-width: 1300px) {
   .ct-grid {
