@@ -1,3 +1,17 @@
+.link-window {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  pointer-events: none;
+}
+.link-window > span {
+  display: block;
+  position: relative;
+}
+.link-window > span > span {
+  position: absolute;
+  inset: 100% 0 auto;
+}
 /* The fill sits behind the original contents, inside the existing border. */
 :is(.pur-totals a, .pur-order button, .pur-links a)[data-ink] {
   background-color: transparent !important;
