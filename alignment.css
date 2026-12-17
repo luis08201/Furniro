@@ -1,3 +1,37 @@
+/* Single native control, shared arrow and a reserved text gutter. */
+main select:not([hidden]) {
+  --arrow-gap: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 5 6 6 6-6' fill='none' stroke='%23333333' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+  background-position: right var(--arrow-gap) center;
+  padding-right: calc(var(--arrow-gap) + 1.75rem);
+  cursor: pointer;
+}
+main .ct-head select:not([hidden]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 5 6 6 6-6' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ct-bar select[aria-label='Show'] {
+  width: 5rem;
+  padding-left: .75rem;
+}
+main .ct-bar label:last-child select {
+  width: auto;
+  padding-left: 1rem;
+}
+@media (max-width: 46rem) {
+  main select:not([hidden]) { --arrow-gap: .75rem; }
+  .tools select { flex: 1 1 10rem; }
+}
+@media (forced-colors: active) {
+  main select:not([hidden]), main .ct-head select:not([hidden]) {
+    appearance: auto;
+    background-image: none;
+    padding-right: .5rem;
+  }
+}
 @media(min-width: 85rem){
   body:is([data-view=contact],[data-view=blog],[data-view=shop],[data-view=compare],[data-view=product]) header{height:6.25rem;min-height:6.25rem}
   body[data-view=contact] main{padding-bottom:1.875rem}
