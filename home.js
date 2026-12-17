@@ -2,13 +2,13 @@
   const photo = (name, alt = "") =>
     `<img src="assets/home-${name}.webp" alt="${alt}">`;
   const ideas = [
-    [0, 0, 78],
+    [-196, 0, 274],
     [94, 70, 451],
-    [0, 398, 185],
+    [-196, 398, 381],
     [201, 398, 344],
     [561, 156, 295],
     [872, 99, 290],
-    [1178, 14, 262],
+    [1178, 14, 425],
     [872, 463, 178],
     [1066, 463, 258],
   ];
@@ -59,7 +59,7 @@
     <section class="home-range"><h2>Browse The Range</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="ranges">${["Dining", "Living", "Bedroom"].map((name, i) => `<a href="#shop/${i}">${photo("range" + i, name)}${name}</a>`).join("")}</div></section>
     <section class="home-products"><h2>Our Products</h2><div class="grid">${items.map(product).join("")}</div><a class="btn" href="#shop">Show More</a></section>
     <section class="slider home-slider"><div class="container-large">${window.roomSlide(0)}</div></section>
-    <section class="home-ideas"><p>Share your setup with</p><h2>#FuniroFurniture</h2><div>${ideas.map(([x, y, w], i) => `<img src="assets/home-idea${i}.webp" alt="" style="left:${x / 14.4}%;top:${y / 7.21}%;width:${w / 14.4}%">`).join("")}</div></section>`;
+    <section class="home-ideas"><p>Share your setup with</p><h2>#FuniroFurniture</h2><div>${ideas.map(([x, y, w], i) => `<img src="assets/home-idea${i}.webp" alt="" style="left:${(x + 196) / 17.99}%;top:${y / 7.21}%;width:${w / 17.99}%">`).join("")}</div></section>`;
 })();
 
 // Support the original router when loaded without the new view hooks.

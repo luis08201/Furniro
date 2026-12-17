@@ -402,7 +402,7 @@ footer small {
 }
 .home-ideas {
   padding: 67px 0 50px;
-  max-width: 1440px;
+  max-width: 1799px;
 }
 .home-ideas p {
   font-size: 20px;
@@ -415,7 +415,7 @@ footer small {
 }
 .home-ideas > div {
   position: relative;
-  aspect-ratio: 1440/721;
+  aspect-ratio: 1799/721;
 }
 .home-ideas img {
   position: absolute;
@@ -431,11 +431,7 @@ footer small {
     position: relative;
     left: 2px;
   }
-  .home-ideas h2,
-  .home-ideas p {
-    position: relative;
-    left: -17px;
-  }
+
   .home-products h2 {
     position: relative;
     left: 2px;
