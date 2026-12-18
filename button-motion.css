@@ -1,7 +1,7 @@
 /* Shared icon states. Animate the glyph, keeping the hit area fixed. */
 :is(header aside, .ct-bar .ct-wrap, .pur-head, .ct dd, article > div)
   > :is(button, a):is(:hover, :focus-visible),
-:is(.ct-benefits, .ed-benefits, .pur-benefits, .ed-details, .ed-meta) > :hover,
+:is(.ed-details, .ed-meta) > :hover,
 :is([data-step], [data-plus], [data-minus], [data-next], .room-focus a):is(
   :hover,
   :focus-visible
@@ -18,7 +18,7 @@
 }
 .ct-bar button img,
 .ct dd a img,
-:is(.ct-benefits, .ed-benefits, .pur-benefits, .ed-details, .ed-meta) img {
+:is(.ed-details, .ed-meta) img {
   filter: var(--glyph-filter, none);
   transition: filter 250ms ease-in-out;
 }
@@ -42,9 +42,6 @@
       .ct dd a img,
       .ct-card > div img,
       [data-home-share] svg,
-      .ct-benefits img,
-      .ed-benefits img,
-      .pur-benefits img,
       .ed-details img,
       .ed-meta img,
       [data-step],

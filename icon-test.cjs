@@ -12,19 +12,30 @@ const { chromium } = require("playwright"),
         "[data-filter]",
         "[data-layout=grid]",
         "[data-layout=list]",
-        ".ct-benefits img",
       ],
       home: ["header aside a", "[data-cart]", "[data-next]"],
       about: ["[data-next]"],
       product: ["dd a", "[data-step]"],
-      compare: [".ct-benefits img"],
+      compare: [],
       blog: [".ed-meta img"],
       contact: [".ed-details img"],
       cart: ["[data-purchase-remove]", "[data-plus]"],
-      checkout: [".pur-benefits img"],
+      checkout: [],
     })) {
       await p.evaluate((r) => (location.hash = r), route);
       await p.waitForSelector(`body[data-view=${route}]`);
+      if (['shop','compare','blog','contact','cart','checkout'].includes(route)) {
+        const icons = p.locator(':is(.ct-benefits,.ed-benefits,.pur-benefits) img');
+        assert.equal(await icons.count(),4,route);
+        for (const icon of await icons.all()) {
+          await icon.hover();
+          await p.waitForTimeout(300);
+          assert.deepEqual(await icon.evaluate(e=>{
+            const s=getComputedStyle(e);
+            return [s.scale,s.translate,s.filter];
+          }),['none','none','none'],route);
+        }
+      }
       for (const selector of selectors) {
         const target = p.locator(selector).first();
         await target.hover();
