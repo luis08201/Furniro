@@ -34,7 +34,6 @@ const { chromium } = require("playwright"),
     console.log('Header and Subscribe: no radial hover');
     for (const [route, selector] of [
       ["home", ".hero .btn"],
-      ["shop", "[data-filter]"],
       ["product", ".ct-actions a"],
       ["contact", ".ed-contact button"],
       ["blog", "[data-topic]"],

@@ -33,7 +33,7 @@
   function handle(e) {
     const el = e.target.closest?.(selector);
     if (!el || e.pointerType === "touch" || el.closest(
-      '[data-room], header aside, footer form, .pur-head [data-close], [data-home-share], [data-copy], [data-like], article a[href^="#compare"]'
+      '[data-room], [data-filter], [data-layout], [data-next], [data-step], [data-plus], [data-minus], header aside, footer form, .pur-head [data-close], [data-home-share], [data-copy], [data-like], article a[href^="#compare"]'
     )) return;
     const move = e.type === "pointermove",
       exit = e.type === "pointerout" || e.type === "focusout";

@@ -1,29 +1,121 @@
+/* Shared icon states. Animate the glyph, keeping the hit area fixed. */
+:is(header aside, .ct-bar .ct-wrap, .pur-head, .ct dd, article > div)
+  > :is(button, a):is(:hover, :focus-visible),
+:is(.ct-benefits, .ed-benefits, .pur-benefits, .ed-details, .ed-meta) > :hover,
+:is([data-step], [data-plus], [data-minus], [data-next], .room-focus a):is(
+  :hover,
+  :focus-visible
+) {
+  --glyph-scale: 1.1;
+  --glyph-y: -2px;
+  --glyph-filter: brightness(0) saturate(100%) invert(56%) sepia(70%)
+    saturate(499%) hue-rotate(4deg) brightness(93%) contrast(91%);
+}
+.ct-bar button:is(:hover, :focus-visible),
+.ct-actions [data-step]:is(:hover, :focus-visible),
+.pur-qty button:is(:hover, :focus-visible) {
+  color: #896517;
+}
+.ct-bar button img,
+.ct dd a img,
+:is(.ct-benefits, .ed-benefits, .pur-benefits, .ed-details, .ed-meta) img {
+  filter: var(--glyph-filter, none);
+  transition: filter 250ms ease-in-out;
+}
+:is(.ct-bar button, [data-next], [data-step], [data-plus], [data-minus]) {
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.pur-list [data-purchase-remove]:is(:hover, :focus-visible) {
+  background-color: #b88e2f;
+}
+.pur-row [data-purchase-remove]:is(:hover, :focus-visible) {
+  background-color: #795710;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body
+    :is(
+      header aside img,
+      .pur-head svg,
+      .ct-bar button img,
+      .ct dd a img,
+      .ct-card > div img,
+      [data-home-share] svg,
+      .ct-benefits img,
+      .ed-benefits img,
+      .pur-benefits img,
+      .ed-details img,
+      .ed-meta img,
+      [data-step],
+      [data-plus],
+      [data-minus],
+      [data-next] span,
+      article [data-like]:not(:has(img)),
+      .home-products article a[href^="#compare"]
+    ),
+  .home-slider [data-next]::before,
+  .room-focus a::after {
+    scale: var(--glyph-scale, 1);
+    translate: 0 var(--glyph-y, 0px);
+    transition:
+      scale 0.25s ease,
+      translate 0.25s ease,
+      filter 0.25s ease,
+      color 0.25s ease,
+      background-color 0.25s ease;
+  }
+}
 /* Utility icons and card actions change color without a radial background. */
 header aside > :is(a, button),
 .pur-head button[data-close],
-main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
+main
+  article
+  > div
+  > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
   --action-color: #b88e2f;
   transition: color 250ms ease-in-out;
 }
-main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
+main
+  article
+  > div
+  > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]) {
   --action-color: #ffda81;
 }
 header aside > :is(a, button):is(:hover, :focus-visible),
 .pur-head button[data-close]:is(:hover, :focus-visible),
-main article > div > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]):is(:hover, :focus-visible) {
+main
+  article
+  > div
+  > :is([data-home-share], [data-copy], [data-like], a[href^="#compare"]):is(
+    :hover,
+    :focus-visible
+  ) {
   color: var(--action-color);
 }
-header aside img, .ct-card > div img {
+header aside img,
+.ct-card > div img {
   transition: filter 250ms ease-in-out;
 }
 header aside > :is(a, button):is(:hover, :focus-visible) img {
-  filter: brightness(0) saturate(100%) invert(56%) sepia(70%) saturate(499%) hue-rotate(4deg) brightness(93%) contrast(91%);
+  filter: brightness(0) saturate(100%) invert(56%) sepia(70%) saturate(499%)
+    hue-rotate(4deg) brightness(93%) contrast(91%);
 }
-.ct-card > div > :is([data-copy], [data-like], a[href^="#compare"]):is(:hover, :focus-visible) img {
-  filter: brightness(0) saturate(100%) invert(89%) sepia(42%) saturate(728%) hue-rotate(325deg) brightness(104%) contrast(101%);
+.ct-card
+  > div
+  > :is([data-copy], [data-like], a[href^="#compare"]):is(
+    :hover,
+    :focus-visible
+  )
+  img {
+  filter: brightness(0) saturate(100%) invert(89%) sepia(42%) saturate(728%)
+    hue-rotate(325deg) brightness(104%) contrast(101%);
 }
 @media (prefers-reduced-motion: reduce) {
-  header aside *, .pur-head button[data-close], main article > div > :is(button, a), .ct-card > div img {
+  header aside *,
+  .pur-head button[data-close],
+  main article > div > :is(button, a),
+  .ct-card > div img {
     transition-duration: 0s !important;
   }
 }

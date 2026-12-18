@@ -44,7 +44,7 @@ function cards(filter = () => true) {
   );
 }
 function slider() {
-  return `<div><h2>50+ Beautiful rooms inspiration</h2><p>Our designer already made a lot of beautiful prototypes of rooms that inspire you</p>${link("shop", "Explore More")}</div><div>${img(["room2", "studio", "room0"][slide], "room inspiration")}<button data-next aria-label="Next room">→</button></div>${img(["studio", "room0", "room2"][slide], "next room")}`;
+  return `<div><h2>50+ Beautiful rooms inspiration</h2><p>Our designer already made a lot of beautiful prototypes of rooms that inspire you</p>${link("shop", "Explore More")}</div><div>${img(["room2", "studio", "room0"][slide], "room inspiration")}<button data-next aria-label="Next room"><span style="display:block">→</span></button></div>${img(["studio", "room0", "room2"][slide], "next room")}`;
 }
 function basket() {
   let keys = Object.keys(cart);
