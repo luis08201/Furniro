@@ -1,7 +1,7 @@
 (() => {
   if (!window.gsap) return;
   const selector =
-    'button, .btn, [role="button"], .ct-actions > a, .pur-links a, .pur-totals a, .room-focus a, .ct-head > div:first-child a, article a[href^="#compare"], header aside a';
+    'button, .btn, [role="button"], .ct-actions > a, .pur-links a, .pur-totals a, .room-focus a, article a[href^="#compare"], header aside a';
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const active = new Map();
   function point(el, event, exit = false) {
