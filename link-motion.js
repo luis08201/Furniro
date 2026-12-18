@@ -2,7 +2,7 @@
   if (!window.gsap) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const links =
-    "header nav a, footer a, .ct-head > div:first-child a, .reading-block a, .pur-order p a, .ct-banner a, .ct-crumb a, .ed-banner a, .pur-banner a, .pur-row a, .pur-list a, .banner a:not(.btn)";
+    "header nav a, footer a, .reading-block a, .pur-order p a, .ct-banner a, .ct-crumb a, .ed-banner a, .pur-banner a, .pur-row a, .pur-list a, .banner a:not(.btn)";
   const tracks = new WeakMap();
   function setup() {
     for (const a of document.querySelectorAll(links)) {
