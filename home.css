@@ -131,9 +131,28 @@ footer small {
     padding: 36px 2px 0;
   }
 }
+body[data-view="home"] {
+  --home-width: min(77.5rem, 92%);
+}
+body[data-view="home"]
+  :is(
+    header,
+    footer,
+    .home-range,
+    .home-products,
+    .home-ideas,
+    .container-large
+  ) {
+  width: var(--home-width);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.home-hero {
+  background: #efefef url(assets/home-hero.webp) center bottom / cover no-repeat;
+}
 .home-hero .container-large {
-  background-image: url(assets/home-hero.webp);
-  background-size: cover;
+  background: none;
 }
 .home-hero .btn {
   font-weight: 700;
@@ -141,7 +160,7 @@ footer small {
 @media (min-width: 1100px) {
   .home-hero .container-large {
     min-height: 717px;
-    padding: 157px 58px 117px 0;
+    padding-block: 157px 117px;
   }
   .home-hero div div {
     width: 643px;
@@ -169,7 +188,7 @@ footer small {
 }
 .home-range {
   padding: 56px 0;
-  max-width: 1183px;
+
   color: #333;
 }
 .home-range h2 {
@@ -184,6 +203,7 @@ footer small {
 }
 .home-range .ranges {
   margin: 64px auto 0;
+  max-width: none;
 }
 .home-range .ranges a {
   color: #333;
@@ -193,7 +213,6 @@ footer small {
   margin-bottom: 30px;
 }
 .home-products {
-  max-width: 1236px;
   padding-bottom: 69px;
 }
 .home-products .btn {
@@ -306,7 +325,7 @@ footer small {
 }
 .home-slider .container-large {
   position: relative;
-  max-width: 1240px;
+
   grid-template-columns: minmax(0, 1fr) 404px 372px;
   gap: 24px;
   padding: 44px 0;
@@ -412,18 +431,24 @@ footer small {
 }
 @media (min-width: 1680px) {
   .home-slider .container-large {
-    max-width: 1636px;
-    width: 94%;
-    grid-template-columns: minmax(0, 1fr) 404px 372px 372px;
+    grid-template-columns: minmax(0, 1fr) 300px 274px 274px;
   }
   .home-slider .container-large > img {
     display: block;
   }
+  .home-slider .room-preview img,
+  .home-slider .container-large > img {
+    height: 358px;
+  }
   .home-slider .room-dots {
-    right: 640px;
+    right: 444px;
+    bottom: 56px;
   }
   .home-slider .container-large [data-next] {
-    right: 372px;
+    right: 274px;
+  }
+  .home-slider .room-intro h2 {
+    font-size: 34px;
   }
 }
 .home-slider [data-next] {
@@ -449,7 +474,6 @@ footer small {
 }
 .home-ideas {
   padding: 67px 0 50px;
-  max-width: 1799px;
 }
 .home-ideas p {
   font-size: 20px;
@@ -467,32 +491,7 @@ footer small {
 .home-ideas img {
   position: absolute;
 }
-@media (min-width: 1400px) {
-  .home-range p {
-    transform: translate(9px, 3px);
-  }
-  .home-range h2 {
-    transform: translateX(-27px);
-  }
-  .home-range .ranges {
-    position: relative;
-    left: 2px;
-  }
-
-  .home-products h2 {
-    position: relative;
-    left: 2px;
-  }
-  .home-products .btn {
-    position: relative;
-    left: 4px;
-  }
-}
 @media (max-width: 1280px) {
-  .home-range,
-  .home-products {
-    width: 92%;
-  }
   .home-slider .container-large {
     grid-template-columns: 1fr 1fr;
   }
@@ -544,7 +543,8 @@ footer small {
   .home-products article div :is(a, button) {
     font-size: 13px;
   }
-  .home-hero .container-large {
+  .home-hero {
+    background-position: left top;
     background-size: 145% auto;
   }
   .home-ideas h2 {
