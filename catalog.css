@@ -123,8 +123,15 @@
   width: 188px;
   padding-left: 30px;
 }
-.ct-filters {
+.ct-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
   margin: 20px 0;
+}
+.ct-filters [data-clear] {
+  min-height: 44px;
 }
 .ct-grid {
   display: grid;
