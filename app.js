@@ -191,8 +191,7 @@ document.onclick = (e) => {
   if ("cart" in d) showCart();
   if ("next" in d && !$(".home-slider")) {
     slide = (slide + 1) % 3;
-    $(".slider div").innerHTML = slider();
-    $("[data-next]").focus();
+    window.changeRoom($(".slider .container-large"), slider(), 1);
   }
   if ("like" in d) {
     let j = +d.like;

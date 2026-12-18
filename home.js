@@ -76,10 +76,12 @@
     const index = next
       ? (current + 1) % slides.length
       : Number(control.dataset.room);
-    track.innerHTML = window.roomSlide(index);
-    track
-      .querySelector(next ? "[data-next]" : "[aria-current=true]")
-      .focus({ preventScroll: true });
+    if (current !== index)
+      window.changeRoom(
+        track,
+        window.roomSlide(index),
+        next || index > current ? 1 : -1,
+      );
   });
   window.homeView =
     () => `<section class="hero home-hero"><div class="container-large"><div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.</p><a class="btn" href="#shop">BUY NOW</a></div></div></section>

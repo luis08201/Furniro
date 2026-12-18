@@ -284,6 +284,22 @@ footer small {
 .home-products article:is(:hover, :has(:focus-visible)) > div > * {
   pointer-events: auto;
 }
+.slider .container-large {
+  position: relative;
+}
+.slider:not(.home-slider) .container-large img {
+  aspect-ratio: 381/480;
+  object-fit: contain;
+}
+.slider [data-room-exit] {
+  position: absolute;
+  pointer-events: none;
+  background: no-repeat center/contain;
+}
+.slider [data-next],
+.room-focus a {
+  z-index: 1;
+}
 .home-slider {
   overflow: hidden;
   color: #3a3a3a;
