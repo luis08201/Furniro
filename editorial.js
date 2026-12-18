@@ -17,14 +17,14 @@
   function contact() {
     return `<section class="ed-contact">
       <h2>Get In Touch With Us</h2>
-      <p>For More Information About Our Product & Services. Please Feel Free To Drop Us An Email. Our Staff Always Be There To Help You Out. Do Not Hesitate!</p>
+      <p>Have a question about a piece or a room layout? Try the form with sample details. This portfolio uses example contact information and does not send messages.</p>
       <div class="ed-columns">
         <div class="ed-details">${rows(details)}</div>
         <form>
           <label>Your name<input name="name" required autocomplete="name" placeholder="Abc"></label>
           <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="Abc@def.com"></label>
-          <label>Subject<input name="subject" placeholder="This is an optional"></label>
-          <label>Message<textarea required name="message" placeholder="Hi! i’d like to ask about"></textarea></label>
+          <label>Subject<input name="subject" placeholder="Optional subject"></label>
+          <label>Message<textarea required name="message" placeholder="Tell us about your room"></textarea></label>
           <button type="submit">Submit</button><output role="status"></output>
         </form>
       </div>
@@ -34,19 +34,19 @@
     ['Going all-in with millennial design', 'Wood', 'Pair pale wood with muted colors and keep everyday objects in easy reach.'],
     ['Exploring new ways of decorating', 'Handmade', 'Start with a sketch of your room. Mark how you walk through it before moving the furniture.'],
     ['Handmade pieces that took time to make', 'Wood', 'Look for the small variations in grain and finish that make each piece unique.'],
-    ['Going all-in with millennial design', 'Design', 'Leave one surface clear to give the eye a place to rest.'],
-    ['Exploring new ways of decorating', 'Crafts', 'Group objects by material, then vary their heights to break up the arrangement.'],
-    ['Handmade pieces that took time to make', 'Handmade', 'A woven mat protects the desk and brings a little texture to the workday.'],
+    ['A quieter sideboard', 'Design', 'Leave one surface clear to give the eye a place to rest.'],
+    ['Styling ceramics at three heights', 'Crafts', 'Group objects by material, then vary their heights to break up the arrangement.'],
+    ['A woven workspace', 'Handmade', 'A woven mat protects the desk and brings a little texture to the workday.'],
     ['Modern home in Milan', 'Interior', 'Place the desk beside a window to bring daylight onto the work surface without glare.'],
     ['Colorful office redesign', 'Design', 'Repeat one accent color in your notebook, lamp and wall art.'],
   ];
   const categories = [['Crafts', 2], ['Design', 8], ['Handmade', 7], ['Interior', 1], ['Wood', 6]];
-  const excerpt = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Mus mauris vitae ultricies leo integer malesuada nunc. In nulla posuere sollicitudin aliquam ultrices. Morbi blandit cursus risus at ultrices mi tempus imperdiet. Libero enim sed faucibus turpis in. Cursus mattis molestie a iaculis at erat. Nibh cras pulvinar mattis nunc sed blandit libero. Pellentesque elit ullamcorper dignissim cras tincidunt. Pharetra et ultrices neque ornare aenean euismod elementum.';
+  const stories = ["Try a single oak finish across the dining table and shelves. Soften the repetition with a linen runner and a matte ceramic bowl. Check the palette in the evening, when warm bulbs can turn a subtle beige quite yellow.", "Trace the footprint of the sofa with paper tape. Walk from the door to the window carrying a tray, then open every drawer. If either feels awkward, rotate the rug and chair before you spend money on new furniture.", "Turn a wooden bowl over and follow the grain around its base. A small shift in tone can tell you where two sections meet. Ask the maker how the surface was sealed before choosing a cleaner.", "Clear the top of a sideboard and put back only a lamp and one favorite object. Live with the arrangement for a week. If keys start collecting there, add a shallow tray instead of another ornament.", "Stand a tall vase behind a low bowl and place a small cup off to one side. View the group from your usual seat. Move the cup until you can see the outline of each piece.", "Choose a tight weave under a keyboard so it sits level. Leave a smooth strip for the mouse and use a small dish for loose clips. Roll the mat away at night to turn the desk back into a dining table.", "In a narrow apartment, a desk can double as a console. Set it perpendicular to the glass, choose a chair that tucks underneath and use a wall lamp to leave space for an open book.", "Pick a color from a print you already own. Try it first on a small object near the desk and then across the room. Keep the surface behind your screen quiet so the accent frames your work rather than competing with it."];
   function post(id) {
     const [title, type, body] = posts[id];
     return `<section class="ed-post">${image(id, title)}
       <div class="ed-meta"><span>${image('user')}Admin</span><span>${image('date')}14 Oct 2022</span><span>${image('tag')}${type}</span></div>
-      <h2>${title}</h2><p>${excerpt}</p><p hidden>${body}</p>
+      <h2>${title}</h2><p>${body}</p><p hidden>${stories[id]}</p>
       <button aria-expanded="false" data-read>Read more</button></section>`;
   }
   function pages(count, current) {

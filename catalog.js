@@ -109,8 +109,13 @@
     };
     update();
   }
-  const desc = `Setting the bar as one of the loudest speakers in its class, the Kilburn is a compact, stout-hearted hero with a well-balanced audio which boasts a clear midrange and extended highs for a sound.`;
-  const description = `<p>Embodying the raw, wayward spirit of rock ‘n’ roll, the Kilburn portable active stereo speaker takes the unmistakable look and sound of Marshall, unplugs the chords, and takes the show on the road.</p><p>Weighing in under 7 pounds, the Kilburn is a lightweight piece of vintage styled engineering. ${desc} The analogue knobs allow you to fine tune the controls to your personal preferences while the guitar-influenced leather strap enables easy and stylish travel.</p>`;
+  const ideas = ["Leave space behind the chair so guests can pull it out without brushing the wall.","Pair two chairs with a small round table to create a breakfast nook beside a window.","Anchor the seating area with a rug that reaches under the front legs of the sofa.","Set up a spot for morning coffee on the terrace. Leave a clear route back to the door.","Set the lamp beside the bed so the switch is easy to reach without sitting up.","Keep the mug on a small tray beside your coffee maker, with room for a spoon and saucer.","Layer a folded throw across the foot of the bed to introduce a second texture.","Group the pot with a taller plant and protect the surface beneath it with a saucer."];
+  const desc = "A generous sofa for shared evenings. Pair it with a low table and leave one side open for an easy path through the room.";
+  function copyFor(i,p){
+    const intro=p.other?ideas[i]:p.out?"Arrange the seats around a low table and leave a clear path from the terrace door.":desc;
+    const tip=p.other?types[i]:"Sofa";
+    return [`<p>${p.name} · ${tip}</p><p>${intro}</p>`,`<p>Collection: ${p.other?rooms[category[i]]:p.out?'Outdoor':'Living'}</p><p>Size and color options are illustrative. Check the maker’s dimensions and care label before buying a similar piece.</p>`];
+  }
   const sofa = (out = false) => ({
     name: out ? "Outdoor Sofa Set" : "Asgaard Sofa",
     price: out ? "Rs. 224,000.00" : "Rs. 250,000.00",
@@ -145,10 +150,10 @@
     <div class="ct-opts">Color<div>${["#816dfa", "#000", "#b88e2f"].map((c, j) => `<button style="background:${c}" aria-label="${["Purple", "Black", "Gold"][j]}" aria-pressed="false"></button>`).join("")}</div></div>
     <div class="ct-actions"><div><button data-step="-1">-</button><input aria-label="Quantity" type="number" required min="1" max="99" value="1"><button data-step="1">+</button></div><button data-add="${i}">Add To Cart</button><a href="#compare${p.other ? "/" + i : ""}">＋ Compare</a></div>
     <dl>${["SKU", "Category", "Tags", "Share"].map((k, j) => `<dt>${k}</dt><dd>${["SS001", p.other ? rooms[category[i]] : "Sofas", p.other ? types[i] : "Sofa, Chair, Home, Shop", ["facebook", "linkedin", "twitter"].map((s, n) => `<a target="_blank" rel="noopener noreferrer" aria-label="${s}" href="https://${["www.facebook.com/sharer/sharer.php?u=", "www.linkedin.com/sharing/share-offsite/?url=", "twitter.com/intent/tweet?url="][n]}${share}">${pic(s)}</a>`).join("")][j]}</dd>`).join("")}</dl></div></div>
-    <div class="ct-info"><div class="ct-tabs">${["Description", "Additional Information", "Reviews [5]"].map((s, j) => `<button aria-pressed="${!j}">${s}</button>`).join("")}</div><div class="ct-copy">${description}</div><div class="ct-wrap ct-pair"><img src="assets/gallery-6.webp" alt="Sofa"><img src="assets/gallery-5.webp" alt="Sectional sofa"></div></div>
+    <div class="ct-info"><div class="ct-tabs">${["Description", "Additional Information", "Reviews [5]"].map((s, j) => `<button aria-pressed="${!j}">${s}</button>`).join("")}</div><div class="ct-copy">${copyFor(i,p)[0]}</div><div class="ct-wrap ct-pair"><img src="assets/gallery-6.webp" alt="Sofa"><img src="assets/gallery-5.webp" alt="Sectional sofa"></div></div>
     <div class="ct-wrap ct-related"><h2>Related Products</h2><div class="ct-grid">${[0, 1, 2, 3].map(card).join("")}</div><a href="#shop">Show More</a></div>`;
   }
-  function initProduct(root) {
+  function initProduct(root, copy) {
     const main = root.querySelector(".ct-main img"),
       original = main.src,
       qty = root.querySelector("input");
@@ -166,8 +171,7 @@
             other.setAttribute("aria-pressed", other === b);
           if (b.closest(".ct-tabs"))
             root.querySelector(".ct-copy").innerHTML = [
-              description,
-              "<p>Solid Wood · Fabric + Cotton · Foam</p><p>265.32 cm × 76 cm × 167.76 cm</p>",
+              ...copy,
               `<div class="ct-rating">${stars("5 Customer")}</div>`,
             ][[...b.parentElement.children].indexOf(b)];
         }),
@@ -265,7 +269,7 @@
     const root = document.querySelector("main .ct");
     if (!root) return;
     if (r === "shop") initShop(root);
-    if (r === "product") initProduct(root);
+    if (r === "product") initProduct(root, copyFor(...selected(i)));
     if (r === "compare")
       root.onchange = (e) => {
         const [id, a] = selected(i),

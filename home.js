@@ -57,7 +57,7 @@
           `<button type="button" data-room="${i}" aria-current="${i === n}" aria-label="${i + 1}: ${room}"></button>`,
       )
       .join("");
-    return `<div class="room-intro"><h2>50+ Beautiful rooms inspiration</h2><p>Our designer already made a lot of beautiful prototipe of rooms that inspire you</p><a class="btn" href="#shop">Explore More</a></div>
+    return `<div class="room-intro"><h2>Room inspiration</h2><p>See how a chair, a lamp and a change of texture can transform a quiet corner.</p><a class="btn" href="#shop">Explore More</a></div>
       <div class="room-focus">${photo(image, label)}<a href="#shop" aria-live="polite">0${n + 1}<i></i>${label}<strong>${title}</strong></a></div>
       <div class="room-preview">${preview(1)}</div>
       ${preview(2)}<div class="room-dots" role="group" aria-label="Choose room">${dots}</div>
@@ -84,8 +84,8 @@
       );
   });
   window.homeView =
-    () => `<section class="hero home-hero"><div class="container-large"><div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.</p><a class="btn" href="#shop">BUY NOW</a></div></div></section>
-    <section class="home-range"><h2>Browse The Range</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="ranges">${["Dining", "Living", "Bedroom"].map((name, i) => `<a href="#shop/${i}">${photo("range" + i, name)}${name}</a>`).join("")}</div></section>
+    () => `<section class="hero home-hero"><div class="container-large"><div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Explore woven chairs, warm wood tones and soft layers for a living room that feels like yours.</p><a class="btn" href="#shop">BUY NOW</a></div></div></section>
+    <section class="home-range"><h2>Browse The Range</h2><p>Find furniture for the way you eat, relax and rest.</p><div class="ranges">${["Dining", "Living", "Bedroom"].map((name, i) => `<a href="#shop/${i}">${photo("range" + i, name)}${name}</a>`).join("")}</div></section>
     <section class="home-products"><h2>Our Products</h2><div class="grid">${items.map(product).join("")}</div><a class="btn" href="#shop">Show More</a></section>
     <section class="slider home-slider"><div class="container-large">${window.roomSlide(0)}</div></section>
     <section class="home-ideas"><p>Share your setup with</p><h2>#FuniroFurniture</h2><div>${ideas.map(([x, y, w], i) => `<img src="assets/home-idea${i}.webp" alt="" style="left:${(x + 196) / 17.99}%;top:${y / 7.21}%;width:${w / 17.99}%">`).join("")}</div></section>`;

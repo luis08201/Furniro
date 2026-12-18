@@ -44,7 +44,7 @@ function cards(filter = () => true) {
   );
 }
 function slider() {
-  return `<div><h2>50+ Beautiful rooms inspiration</h2><p>Our designer already made a lot of beautiful prototypes of rooms that inspire you</p>${link("shop", "Explore More")}</div><div>${img(["room2", "studio", "room0"][slide], "room inspiration")}<button data-next aria-label="Next room"><span style="display:block">→</span></button></div>${img(["studio", "room0", "room2"][slide], "next room")}`;
+  return `<div><h2>Room inspiration</h2><p>See how a chair, a lamp and a change of texture can transform a quiet corner.</p>${link("shop", "Explore More")}</div><div>${img(["room2", "studio", "room0"][slide], "room inspiration")}<button data-next aria-label="Next room"><span style="display:block">→</span></button></div>${img(["studio", "room0", "room2"][slide], "next room")}`;
 }
 function basket() {
   let keys = Object.keys(cart);
@@ -72,7 +72,7 @@ function render() {
       {
         product: products[i],
         compare: "Product Comparison",
-        about: "About Furniro",
+        about: "About Furniro", payments: "Payment Options", returns: "Returns", privacy: "Privacy Policy",
       }[r] || r[0].toUpperCase() + r.slice(1);
   document.title = title + " | Furniro";
   document.body.dataset.view = r;
@@ -97,11 +97,11 @@ function render() {
   if (r === "home")
     out =
       section(
-        `<div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.</p>${link("shop", "BUY NOW")}</div>`,
+        `<div><b>New Arrival</b><h1>Discover Our<br>New Collection</h1><p>Explore woven chairs, warm wood tones and soft layers for a living room that feels like yours.</p>${link("shop", "BUY NOW")}</div>`,
         "hero",
       ) +
       section(
-        `<h2>Browse The Range</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><div class="ranges">${rooms.map((n, j) => `<a href="#shop/${j}">${img("room" + j, n)}${n}</a>`).join("")}</div><h2>Our Products</h2><div class="grid">${cards()}</div>${link("shop", "Show More")}`,
+        `<h2>Browse The Range</h2><p>Find furniture for the way you eat, relax and rest.</p><div class="ranges">${rooms.map((n, j) => `<a href="#shop/${j}">${img("room" + j, n)}${n}</a>`).join("")}</div><h2>Our Products</h2><div class="grid">${cards()}</div>${link("shop", "Show More")}`,
         "center",
       ) +
       section(slider(), "slider") +
@@ -152,7 +152,16 @@ function render() {
         )
         .join(""),
     );
-  else out += section(slider(), "slider");
+  else if (["payments","returns","privacy","about"].includes(r)) {
+    const pages = {
+      about: [["A room starts with a routine", "Where do you put your coffee in the morning? Where do you sit to read? At Furniro, we start with those small habits and build a room around them."], ["How to use this collection", "Browse by room, save a favorite and compare pieces side by side. For a closer look at color, lighting and layout, visit our journal."], ["Inside the project", "Furniro is a portfolio storefront. You can explore the shopping experience without placing a real order.","blog","Read the journal"]],
+      payments: [["Direct bank transfer", "Select this option to preview a bank transfer order. No transfer is initiated. Do not send money or enter banking details."],["Cash on delivery", "Choose this option to preview payment at the door. This demo does not dispatch goods or collect cash."],["Try checkout", "Use fictional billing details. Placing a demo order does not charge you.","checkout","View checkout"]],
+      returns: [["Change your selection", "Open your cart to adjust quantities or remove an item with the bin icon. Review the updated subtotal before checkout.","cart","Review cart"],["After checkout", "This portfolio does not ship physical products. Demo orders require no cancellation, return label or refund."],["Bought an item elsewhere?", "Contact the retailer on your receipt for their return window and instructions. Do not mail items to the example address on this site."]],
+      privacy: [["What stays in your browser", "Your cart and favorites use local storage so they remain available when you return on this device. Clear site data in your browser to remove both."],["Forms and checkout", "Use sample information only. The contact, newsletter and checkout forms demonstrate the interface. They do not send messages, register subscriptions or collect payments."],["Hosting and sharing", "GitHub Pages hosts this site and may log connection information such as your IP address. Opening a social sharing link sends the product URL to the selected service. Its privacy policy applies there."]]
+    };
+    out += section(pages[r].map(([heading,text,url,label])=>`<div class="reading-block"><h2>${heading}</h2><p>${text}</p>${url?`<a href="#${url}">${label} →</a>`:''}</div>`).join(''),'reading');
+    if(r==='about') out+=section(slider(),'slider');
+  } else out += section(slider(), "slider");
   main.innerHTML = out;
   if ($(".tools")) {
     let q = $(".tools input"),

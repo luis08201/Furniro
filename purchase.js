@@ -91,7 +91,7 @@
       <div>Subtotal <span>${total}</span></div><div>Total <b>${total}</b></div>
       <div class="pur-method"><p>Direct Bank Transfer</p><p>Make your payment directly into our bank account. Please use your Order ID as the payment reference. Your order will not be shipped until the funds have cleared in our account.</p>
       <label><input type="radio" name="payment" value="bank" required>Direct Bank Transfer</label><label><input type="radio" name="payment" value="cash">Cash On Delivery</label></div>
-      <p>Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our <strong>privacy policy.</strong></p>
+      <p>Demo checkout only. Use sample details. No payment will be taken. <a href="#privacy">Privacy Policy</a></p>
       <button ${items.length ? "" : "disabled"}>Place order</button></div></form></section>`;
   }
   window.purchaseView = (route) => {
