@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
       process.exitCode = 1;
     });
     p.setDefaultTimeout(2500);
-    const expected = [32, 4, 0, 32, 1, 0, 12];
+    const expected = [10, 1, 0, 10, 1, 0, 7];
     const show = async () => {
       await p.waitForTimeout(550);
       require("node:assert/strict").equal(

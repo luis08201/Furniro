@@ -1,6 +1,5 @@
 (() => {
-  const rs = (value) =>
-    "Rs. " + value.toLocaleString("en-US", { minimumFractionDigits: 2 });
+  const rs = value => money(value / 1000);
   function basketData() {
     const items = Object.keys(cart)
       .filter(
@@ -12,12 +11,8 @@
       )
       .map((id) => {
         const qty = cart[id],
-          unit = id === "0" ? 250000 : id === "1" ? 270000 : prices[id] * 1000;
-        const name = ["Asgaard sofa", "Casaliving Wood"][id] || products[id];
-        const src =
-          id === "0"
-            ? "assets/purchase-sofa.webp"
-            : `assets/home-item${id === "1" ? "5" : id}.webp`;
+          unit = prices[id] * 1000;
+        const name = products[id], src = productPhoto(id);
         const photo = `<a href="#product/${id}"><img src="${src}" alt="${name}"></a>`;
         const remove = `<button data-minus="${id}" data-purchase-remove aria-label="Remove ${name}"></button>`;
         return { id, qty, name, photo, remove, unit, amount: unit * qty };

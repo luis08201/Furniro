@@ -856,3 +856,8 @@
     overflow-wrap: normal;
   }
 }
+.ct-gallery button {overflow:hidden;grid-template-rows:100%;grid-template-columns:100%}
+.ct-gallery [data-zoom="1"] img,.ct-main img[data-zoom="1"] {scale:1.45}
+.ct-gallery [data-zoom="2"] img,.ct-main img[data-zoom="2"] {scale:1.65;transform-origin:20% center}
+.ct-gallery [data-zoom="3"] img,.ct-main img[data-zoom="3"] {scale:1.65;transform-origin:80% center}
+.ct-copy [data-review]{padding-block:1rem;border-bottom:1px solid #eee}

@@ -10,20 +10,21 @@ const rooms = ["Dining", "Living", "Bedroom"],
     "Grifo",
     "Muggo",
     "Pingky",
-    "Potty",
+    "Potty", "Asgaard Sofa", "Outdoor Sofa Set",
   ],
-  prices = [2500, 2500, 7000, 500, 1500, 150, 7000, 500],
+  prices = [2500, 2500, 7000, 500, 1500, 150, 7000, 500, 25000, 22400],
   types = [
     "Stylish cafe chair",
     "Stylish cafe chair",
     "Luxury big sofa",
-    "Outdoor bar table and stool",
-    "Night lamp",
-    "Small mug",
-    "Cute bed set",
-    "Minimalist flower pot",
+    "Wood coffee table",
+    "Floor lamp",
+    "Compact grey sofa",
+    "Grey lounge sofa",
+    "Orange sofa", "Sectional sofa", "Patio seating set",
   ],
-  category = [0, 0, 1, 0, 2, 1, 2, 1];
+  category = [0, 0, 1, 1, 2, 1, 1, 1, 1, 1];
+const productPhoto = i => ['assets/home-item0.webp','assets/catalog-leviosa.jpg',...Array.from({length:6},(_,j)=>`assets/home-item${j+2}.webp`),'assets/gallery-5.webp','assets/gallery-0.webp'][i];
 let cart = JSON.parse(localStorage.cart || "{}"),
   likes = JSON.parse(localStorage.likes || "[]"),
   slide = 0;
@@ -37,7 +38,7 @@ function cards(filter = () => true) {
     products
       .map((n, i) =>
         filter(i)
-          ? `<article><a href="#product/${i}">${img(i, n)}<h3>${n}</h3><p>${types[i]}</p><b>${money(prices[i])}</b></a><div><button data-add="${i}">Add to cart</button><a href="#compare/${i}">Compare</a><button aria-label="Save ${n}" data-like="${i}">${likes.includes(i) ? "♥" : "♡"}</button></div></article>`
+          ? `<article><a href="#product/${i}"><img src="${productPhoto(i)}" alt="${n}"><h3>${n}</h3><p>${types[i]}</p><b>${money(prices[i])}</b></a><div><button data-add="${i}">Add to cart</button><a href="#compare/${i}">Compare</a><button aria-label="Save ${n}" data-like="${i}">${likes.includes(i) ? "♥" : "♡"}</button></div></article>`
           : "",
       )
       .join("") || "No products found."
@@ -70,7 +71,7 @@ function render() {
   let i = products[+id] ? +id : 0,
     title =
       {
-        product: products[i],
+        product: products[id === undefined ? 8 : i],
         compare: "Product Comparison",
         about: "About Furniro", payments: "Payment Options", returns: "Returns", privacy: "Privacy Policy",
       }[r] || r[0].toUpperCase() + r.slice(1);

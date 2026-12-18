@@ -16,16 +16,16 @@
     ["Syltherine", "Stylish cafe chair", "2.500.000", "3.500.000"],
     ["Leviosa", "Stylish cafe chair", "2.500.000"],
     ["Lolito", "Luxury big sofa", "7.000.000", "14.000.000"],
-    ["Respira", "Outdoor bar table and stool", "500.000", "New"],
-    ["Grifo", "Night lamp", "1.500.000"],
-    ["Muggo", "Small mug", "150.000", "New"],
-    ["Pingky", "Cute bed set", "7.000.000", "14.000.000"],
-    ["Potty", "Minimalist flower pot", "500.000", "New"],
+    ["Respira", "Wood coffee table", "500.000", "New"],
+    ["Grifo", "Floor lamp", "1.500.000"],
+    ["Muggo", "Compact grey sofa", "150.000", "New"],
+    ["Pingky", "Grey lounge sofa", "7.000.000", "14.000.000"],
+    ["Potty", "Orange sofa", "500.000", "New"],
   ];
   function product([name, description, price, old], i) {
     const fresh = old === "New";
     return `<article><a href="#product/${i}">
-      ${photo("item" + i, name)}
+      <img src="${productPhoto(i)}" alt="${name}">
       ${old ? `<span class="home-tag ${fresh ? "fresh" : ""}">${fresh ? "New" : i === 0 ? "-30%" : "-50%"}</span>` : ""}
       <h3>${name}</h3><p>${description}</p><b>Rp ${price}</b>${old && !fresh ? `<s>Rp ${old}</s>` : ""}</a>
       <div><button data-add="${i}">Add to cart</button><button data-home-share="${i}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="12" cy="13" r="2"/><path d="M12 3 4 8 12 13" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>Share</button><a href="#compare/${i}">⇄ Compare</a><button data-like="${i}" aria-label="Save ${name}">${JSON.parse(localStorage.likes || "[]").includes(i) ? "♥" : "♡"}</button></div></article>`;
